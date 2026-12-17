@@ -1,0 +1,14 @@
+name = "learnloop-api"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "learnloop-db"
+database_id = "c8cb7516-241b-4c6f-86c0-991dfed19960"
+migrations_dir = "../migrations"
+
+[vars]
+# JWT_SECRET is a Worker secret in production (wrangler secret put JWT_SECRET).
+# Local dev: copy .dev.vars.example to .dev.vars.
