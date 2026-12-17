@@ -49,7 +49,7 @@ async function verifyToken(token: string, secret: string): Promise<AuthUser | nu
     return { id: pl.sub, name: pl.name, email: pl.email, role: pl.role };
   } catch { return null; }
 }
-const secret = (c: any) => c.env.JWT_SECRET || 'dev-only-change-me-in-production';
+const secret = (c: any): string => { if (!c.env.JWT_SECRET) throw new Error('JWT_SECRET is not configured'); return c.env.JWT_SECRET; };
 app.use('/api/*', async (c, next) => {
   const header = c.req.header('Authorization') || '';
   if (header.startsWith('Bearer ')) {
